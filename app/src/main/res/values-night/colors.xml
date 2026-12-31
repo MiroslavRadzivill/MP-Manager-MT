@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Lighter twins of the organizer accents: the day values are too dark to
+         read on a dark surface. The two blues keep a visible gap so move and
+         copy stay distinguishable. -->
+    <color name="org_accent_move">#81D4FA</color>
+    <color name="org_accent_copy">#64B5F6</color>
+    <!-- Folder icon tokens (GPL-3.0, ported from tech-subodh/SB-Manager) -->
+    <color name="mp_folder_icon_background">#FF151515</color>
+    <color name="mp_folder_icon_glyph">#FFCDCDCD</color>
+</resources>
+

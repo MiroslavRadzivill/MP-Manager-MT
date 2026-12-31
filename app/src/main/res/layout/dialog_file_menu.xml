@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/mp_space_xs"
+    android:paddingBottom="@dimen/mp_space_xs">
+
+    <View
+        android:id="@+id/fileMenuHandle"
+        android:layout_width="36dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="@dimen/mp_space_xs"
+        android:background="@drawable/bg_drag_handle"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/mp_space_md"
+        android:paddingTop="@dimen/mp_space_xs"
+        android:paddingEnd="@dimen/mp_space_xs"
+        android:paddingBottom="@dimen/mp_space_xs">
+
+        <TextView
+            android:id="@+id/fileMenuTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="start"
+            android:singleLine="true"
+            android:textAppearance="@style/TextAppearance.MPManager.TitleMedium"
+            android:textColor="?attr/colorOnSurface"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/fileMenuEditButton"
+            style="@style/Widget.MPManager.IconButton"
+            android:layout_width="@dimen/mp_touch_target"
+            android:layout_height="@dimen/mp_touch_target"
+            android:contentDescription="@string/edit"
+            android:src="@drawable/edit_24px"
+            app:tint="?attr/colorOnSurface" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/fileMenuLongPressHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/mp_space_md"
+        android:layout_marginEnd="@dimen/mp_space_md"
+        android:layout_marginBottom="6dp"
+        android:background="@drawable/bg_tonal_banner"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/mp_space_md_sm"
+        android:paddingTop="6dp"
+        android:paddingEnd="@dimen/mp_space_xs"
+        android:paddingBottom="6dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="@dimen/mp_icon_sm"
+            android:layout_height="@dimen/mp_icon_sm"
+            android:contentDescription="@null"
+            android:src="@drawable/baseline_info_24"
+            app:tint="?attr/colorPrimary" />
+
+        <TextView
+            android:id="@+id/fileMenuLongPressHintText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/mp_list_row_vertical_padding"
+            android:layout_weight="1"
+            android:text="@string/long_press_menu_hint"
+            android:textAppearance="@style/TextAppearance.MPManager.BodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+
+        <ImageButton
+            android:id="@+id/fileMenuLongPressHintClose"
+            style="@style/Widget.MPManager.IconButton"
+            android:layout_width="@dimen/mp_touch_target"
+            android:layout_height="@dimen/mp_touch_target"
+            android:contentDescription="@android:string/cancel"
+            android:src="@drawable/ic_close"
+            app:tint="?attr/colorOnSurfaceVariant" />
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/fileMenuList"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:paddingTop="@dimen/mp_space_xs"
+        android:paddingBottom="@dimen/mp_space_sm" />
+
+</LinearLayout>

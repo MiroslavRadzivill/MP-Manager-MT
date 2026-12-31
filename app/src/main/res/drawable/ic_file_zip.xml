@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Warm earthy brown rounded-square container -->
+    <path
+        android:fillColor="#855843"
+        android:pathData="M12,4 H36 A8,8 0 0 1 44,12 V36 A8,8 0 0 1 36,44 H12 A8,8 0 0 1 4,36 V12 A8,8 0 0 1 12,4 Z" />
+    <!-- White archive box top lid -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M15,14 H33 A2,2 0 0 1 35,16 V18 H13 V16 A2,2 0 0 1 15,14 Z" />
+    <!-- White archive box body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M14.5,19.5 H33.5 V32 A2,2 0 0 1 31.5,34 H16.5 A2,2 0 0 1 14.5,32 Z" />
+    <!-- Centered downward arrow cutout -->
+    <path
+        android:fillColor="#855843"
+        android:pathData="M22.5,22.5 H25.5 V26.5 H28.5 L24,31 L19.5,26.5 H22.5 Z" />
+</vector>

@@ -1,0 +1,17 @@
+<resources>
+    <string name="tools_hub_search">ค้นหาเครื่องมือและแพ็กเกจ</string>
+    <string name="tools_hub_hint">รวมเครื่องมือทั้งหมดไว้ในที่เดียว แตะเครื่องมือค้างไว้เพื่อสร้างทางลัดบนหน้าจอหลัก</string>
+    <string name="tools_hub_no_results">ไม่พบเครื่องมือที่ตรงกับการค้นหา</string>
+    <string name="tools_hub_download_badge">ดาวน์โหลด</string>
+    <string name="tools_hub_min_sdk">ต้องใช้ Android API %1$d ขึ้นไป</string>
+    <string name="tools_hub_advanced_plugins">เครื่องมือขั้นสูงและปลั๊กอิน</string>
+    <string name="tool_requires_root">เครื่องมือนี้ต้องใช้สิทธิ์รูท</string>
+    <string name="tool_extract_subtitle">เรียกดูแอปและแตกไฟล์ APK</string>
+    <string name="tool_recycle_subtitle">กู้คืนหรือลบไฟล์ที่ถูกลบ</string>
+    <string name="tool_ftp_subtitle">แชร์ไฟล์ผ่านเครือข่ายภายใน</string>
+    <string name="tool_network_subtitle">การเชื่อมต่อ FTP, WebDAV และ SMB</string>
+    <string name="tool_layout_subtitle">ตรวจสอบแอปและเลย์เอาต์บนหน้าจอ</string>
+    <string name="tool_color_subtitle">เลือกสีจากหน้าจอใดก็ได้</string>
+    <string name="screen_ocr_title">คัดลอกข้อความบนหน้าจอ</string>
+    <string name="screen_ocr_subtitle">OCR แบบออฟไลน์สำหรับหน้าจอและรูปภาพ</string>
+</resources>

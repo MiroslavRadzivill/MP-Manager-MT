@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Flat MT-style grid action row (GPL-3.0, ported from tech-subodh/SB-Manager). -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/menuItemLabel"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:ellipsize="end"
+    android:gravity="center_vertical"
+    android:minHeight="48dp"
+    android:paddingStart="18dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="10dp"
+    android:paddingBottom="10dp"
+    android:singleLine="true"
+    android:textColor="?attr/colorOnSurface"
+    android:textSize="14.5sp" />

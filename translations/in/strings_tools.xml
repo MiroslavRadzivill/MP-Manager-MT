@@ -1,0 +1,17 @@
+<resources>
+    <string name="tools_hub_search">Cari alat dan paket</string>
+    <string name="tools_hub_hint">Semua alat tersedia di satu tempat. Tekan lama alat untuk membuat pintasan di layar utama.</string>
+    <string name="tools_hub_no_results">Tidak ada alat yang cocok dengan pencarian</string>
+    <string name="tools_hub_download_badge">Unduh</string>
+    <string name="tools_hub_min_sdk">Memerlukan Android API %1$d atau yang lebih baru</string>
+    <string name="tools_hub_advanced_plugins">Alat lanjutan dan plugin</string>
+    <string name="tool_requires_root">Alat ini memerlukan akses root.</string>
+    <string name="tool_extract_subtitle">Jelajahi aplikasi dan ekstrak file APK</string>
+    <string name="tool_recycle_subtitle">Pulihkan atau hapus file yang telah dihapus</string>
+    <string name="tool_ftp_subtitle">Bagikan file melalui jaringan lokal</string>
+    <string name="tool_network_subtitle">Koneksi FTP, WebDAV, dan SMB</string>
+    <string name="tool_layout_subtitle">Periksa aplikasi dan tata letak di layar</string>
+    <string name="tool_color_subtitle">Ambil warna dari layar mana pun</string>
+    <string name="screen_ocr_title">Salin teks di layar</string>
+    <string name="screen_ocr_subtitle">OCR offline untuk layar dan gambar</string>
+</resources>
