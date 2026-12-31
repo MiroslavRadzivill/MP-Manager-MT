@@ -143,5 +143,5 @@ GitHub Actions workflows included:
 ---
 
 <div align="center">
-<sub>If MP-Manager-MT saves you time, consider starring ⭐ the repo and upstream <a href="https://github.com/AbdurazaaqMohammed/MP-Manager">MP-Manager</a>.</sub>
+<sub>If MP-Manager-MT saves you time, consider starring ⭐ the repo and upstream <a href="https://github.com/AbdurazaaqMohammed/MP-Manager">MP-Manager</a>.<br/>Если проект экономит время — поддержите его звездой ⭐ и оригинальный <a href="https://github.com/AbdurazaaqMohammed/MP-Manager">MP-Manager</a>.</sub>
 </div>
