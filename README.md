@@ -1,66 +1,139 @@
-> **MP-Manager-MT (GPL-3.0 fork):** Rebased onto [`AbdurazaaqMohammed/MP-Manager`](https://github.com/AbdurazaaqMohammed/MP-Manager) (`main` @ `53a8421`, Dec 31, 2026). Applies **Passes 1–8** flat Material 2 MT Classic UI polish (`#1E88E5` / `#E53935` / `#151515`–`#303030`–`#424242`, sharp `2dp`/`0dp` corners, compact grid, bare classic & GPL-3.0 vector icons from `tech-subodh/SB-Manager`, calm Smali colors without indent guides, no duplicate DEX editor toolbar title). Upstream core, text/baksmali, `magiskboot v31.1`, `SO Editor`, and ARSC/AXML engines remain intact.
+<div align="center">
 
-# <img src="./app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="48"> MP Manager
+<img src="./images/mt-hero.svg" alt="MP-Manager-MT — Flat Material 2 MT Classic UI fork of MP-Manager" width="100%" />
 
-MP Manager is a free Material Design file manager for Android. It offers an open source alternative to MT Manager.
+<br/>
 
-![MP Manager screenshot](./images/Ss1.png)
-![MP Manager screenshot](./images/Ss2.png)
+[![Release](https://img.shields.io/github/v/release/MiroslavRadzivill/MP-Manager-MT?style=flat-square&color=1E88E5&label=Release)](https://github.com/MiroslavRadzivill/MP-Manager-MT/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/MiroslavRadzivill/MP-Manager-MT/total?style=flat-square&color=43A047&label=Downloads)](https://github.com/MiroslavRadzivill/MP-Manager-MT/releases/latest)
+[![Stars](https://img.shields.io/github/stars/MiroslavRadzivill/MP-Manager-MT?style=flat-square&color=F59E0B&label=Stars)](https://github.com/MiroslavRadzivill/MP-Manager-MT/stargazers)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg?style=flat-square)](LICENSE)
+![Upstream](https://img.shields.io/badge/Upstream-MP--Manager%2053a8421-37474F?style=flat-square)
+![Platform](https://img.shields.io/badge/Android-arm64--v8a%20%7C%20GPL--3.0-263238?style=flat-square)
 
-[![GitHub Release](https://img.shields.io/github/v/release/AbdurazaaqMohammed/MP-Manager?style=for-the-badge&logo=github&label=Download&color=purple)](https://github.com/AbdurazaaqMohammed/MP-Manager/releases)
+**English** · [Русский](#-русский)
 
-[![Telegram Discussion](https://img.shields.io/badge/Telegram%20Discussion-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/MP_Manager_Discussion)
+<br/>
 
-[![Donate](https://img.shields.io/badge/Donate-0079C1?style=for-the-badge&logo=paypal)](https://paypal.me/AbdurazaaqMohammed)
+**[⬇️ Download Latest APK](https://github.com/MiroslavRadzivill/MP-Manager-MT/releases/latest)** · **[⚙️ Changes vs Upstream](#-what-changes-vs-upstream)** · **[📦 Upstream Engines](#-all-latest-upstream-engines-53a8421)** · **[🔐 Verification](#-verification--signing)**
 
-MP Manager browses and manages local, root, and network storage in two panes. It also supports APK signing, decompilation, editing, patching, and dumping. Full documentation with screenshots is available on the [website](https://abdurazaaqmohammed.github.io/mpmanager.html).
+</div>
 
-## Features
+---
 
-| Area | Highlights | Docs |
-|---|---|---|
-| File Manager | Dual pane navigation, advanced search (including inside archives), archives browsed as folders (ZIP, RAR, zst, backups), recycle bin, checksums, root / Shizuku / Dhizuku access | [File Manager](https://abdurazaaqmohammed.github.io/mpmanager/file-manager.html) |
-| Network | FTP and SFTP servers, FTP and SFTP clients, FTPS, WebDAV and SMB clients, server discovery, encrypted saved profiles | [Network](https://abdurazaaqmohammed.github.io/mpmanager/network.html) |
-| Media | Audio and video player with background mini player, image editor, EXIF editing, PDF viewer, SVG rendering and native Lottie preview | [Media](https://abdurazaaqmohammed.github.io/mpmanager/media.html) |
-| APK Tools | Install and sign APKs, decompile and build, privacy audit and sanitization, APK protection detection, JADX decompilation, multi-DEX browsing, dex and ARSC editors, manifest quick edit, AAPT2 optimization, LSPatch integrated mode, IL2CPP dumper, Jiagu unpacker, native library patcher | [APK Tools](https://abdurazaaqmohammed.github.io/mpmanager/apk-tools.html) |
-| Editors | Text editor with syntax highlighting and AXML decoding, custom syntax import and export, JSON translation mode, structured code formatter, hex editor, compare text, archives, resources and dex files | [Editors](https://abdurazaaqmohammed.github.io/mpmanager/editors.html) |
-| Tools | Command Shell, Smart App Ops, SetEdit, SQLite viewer and editor, partition dumper, boot image tools, ARM64 disassembler, File Crypto and Decryption, Web Preview Studio, Logcat reader, OCR, Tasks panel, theme editor, plugins and tool packs | [Tools](https://abdurazaaqmohammed.github.io/mpmanager/tools.html) |
-| AI and MCP | Built-in MCP server: let AI tools drive the app's file, ZIP and APK engines with a strict access policy | [AI and MCP](https://abdurazaaqmohammed.github.io/mpmanager/ai-mcp.html) |
+**MP-Manager-MT** is a community **GPL-3.0 fork** of [`AbdurazaaqMohammed/MP-Manager`](https://github.com/AbdurazaaqMohammed/MP-Manager) that replaces the Material 3 styling with a sharp, calm, high-density **flat Material 2 MT Classic UI** — while keeping **100% of upstream's latest engines intact** (`main` @ `53a8421`, Dec 31, 2026).
 
-## Download
+No ads, no telemetry, no closed blobs — just the open-source dual-pane APK & reverse-engineering power of MP Manager in a crisp, distraction-free MT-style shell.
 
-Grab the latest APK from [Releases](https://github.com/AbdurazaaqMohammed/MP-Manager/releases). Minimum Android version is 6.0.
+---
 
-## Contributing
+## ✨ What Changes vs Upstream
 
-Pull requests are welcome. Read these standards before you change application code:
+| Element | Upstream (`MP-Manager`) | `MP-Manager-MT` |
+| --- | --- | --- |
+| **Palette** | Material 3 dynamic / purple | Flat Material 2 MT Classic (`#1E88E5` blue, `#E53935` red, `#151515`–`#303030`–`#424242` dark surfaces) |
+| **Geometry** | Rounded `8dp–24dp` cards & pills | Sharp **`2dp` / `0dp`** corners, zero decorative elevation (`0dp`) |
+| **Density & Grid** | Spacious M3 spacing & `56dp`–`64dp` bars | Compact MT grid (`48dp` rows / `44dp` compact / `48dp` bottom bar) |
+| **File Icons** | Tinted rounded-square tile boxes | Bare classic silhouettes + muted MT-style vector drawables (`mt_file_*` / `ic_file_*`) & `ClassicFileIconDrawable` fallback |
+| **File Action Menu** | Carded action rows + long-press hint | Flat un-carded menu items, tightened `FileMenuDialog`, no nag hint |
+| **Smali / DEX Editor** | Brighter syntax, indent guides, repeated title | Calm MT-like muted Smali colors (`#252525` dark bg), **no Smali indent guides**, blue search highlight (`#1976D2`), clean toolbar without duplicate tab title (full class popup from PR #378 preserved!) |
+| **Inputs & Dropdowns** | Outlined rounded M3 boxes | Flat underline Material 2 inputs & `#424242` popups |
 
-- [Three-layer architecture standard](docs/THREE_LAYER_ARCHITECTURE.md)
-- [UI standard](docs/UI_STANDARD.md)
-- [Public API catalog](docs/PUBLIC_APIS.md)
-- [Developer interface usage guide](docs/DEVELOPER_INTERFACE_GUIDE.md)
-- [Current project structure and memory](docs/PROJECT_MEMORY.md)
+---
 
-To extend MP Manager with plugins, use the [third-party plugin guide](docs/THIRD_PARTY_PLUGINS.md) and the [standalone plugin template](samples/plugin-template/). Build plugins in their own repositories with the [plugin SDK](plugin-sdk/). Plugins do not need a host signing key or in-process code loading.
+## 📦 All Latest Upstream Engines (`53a8421`)
 
-## Translations
+Rebased directly onto upstream `main` @ `53a8421` (Dec 31, 2026), including PRs **#365–#378**:
 
-The app supports English and 16 translated languages. The APK ships English resources only, and the app downloads other languages on demand. Translated languages include Russian, Simplified Chinese, Spanish, Indonesian, Arabic, Persian, and Thai. More translations cover Turkish, Vietnamese, German, French, Hindi, Italian, Japanese, Korean, and Portuguese. New translations are welcome via pull request. See [Downloadable Language Packs](docs/LANGUAGE_PACKS.md) for the pack format and build steps.
+- **Boot & Filesystem Images:** statically linked **`magiskboot v31.1`**, **`super.img`** extraction, bridge for **`afsr`**, **`extract.erofs`**, **`fsck.erofs`**, and **`debugfs`** (PR #366).
+- **Large ARSC OOM Fix:** compact `int[]` `OffsetReferenceList` prevents heap blowup on huge vendor `framework-res.apk` resource tables (PR #367).
+- **SO Editor & Hex Search:** built-in `.so` editor, hex search, archive/image/checksum improvements (PR #375).
+- **APK API Endpoint Extractor:** extract API endpoints straight from APK More menu & MCP (PR #377).
+- **Unified Canvas Side-by-Side Diff:** single canvas renderer for **DEX**, **ARSC**, and **AXML** diffs (PR #374).
+- **Editor Performance:** **Sora Editor `0.24.7`**, async archive copy, reduced stalls on very long wrapped lines & JSON (PR #365, #371, #373).
+- **ARSC Drawer & Toolbar Popup:** quick editor switcher drawer + full class/title popup (PR #378), IME fixes (PR #376).
+- Plus dual-pane local/root/SFTP/FTP/S3/archive browsing, APK signing, cloning, splitting, merging, decompiling, patching, SQLite/KV viewer, and terminal.
 
-## Why is AI used to develop MP Manager?
+---
 
-I started MP Manager almost ten years ago and planned it for years with little progress. The app barely worked at first, so I delayed posting it on GitHub. AI development helped me advance MP Manager much faster.
+## 📸 Screenshots
 
-Some people claim AI only helps unskilled developers. I believe AI helps regular people build alternatives to paid software. Companies profit from AI, yet some campaigns encourage users to reject it. I want you and me to build tools that serve our own needs.
+> Fresh **MP-Manager-MT** screenshots (dual-pane file list, `FileMenuDialog`, DEX/Smali editor, ARSC/SO tools) will be added right after the first device capture of **`v1.1.4-mt.1`**. Upstream Material 3 screenshots are intentionally omitted here so the preview matches what you actually install.
 
-So far I have not spent money on AI for MP Manager. You can use AI to contribute to MP Manager yourself.
-Some free AI services provide referral credits for my usage. Use these referral links if you want to support them:
-  * [WorkBuddy](https://workbuddy.ai/invite?code=KGGFX6GZ) offers monthly credits and promotions for DeepSeek, GLM, MiniMax, and other models.
-    * You have to download the program and send at least one message (no charge) for me to get credits.
-  * [ZCode](https://zcode.z.ai/invite/CW3JK87H) offers GLM 5.3/Flash with regular free promotions like 500 million free tokens on weekends.
-    * You have to download the program and complete onboarding (no charge) for me to get credits.
-* If the app gets more pull requests it may become eligible for the free [Claude for Open Source](https://claude.com/contact-sales/claude-for-oss) program
+---
 
-## License
+## ⬇️ Download & Install
 
-MP Manager is licensed under the [GNU GPL v3](LICENSE).
+Grab the latest signed release APK from **[Releases → Latest](https://github.com/MiroslavRadzivill/MP-Manager-MT/releases/latest)**.
+
+> **Important (`applicationId` note):** `MP-Manager-MT` keeps `io.github.abdurazaaqmohammed.MPManager` and is signed with the fork release key (different from upstream). Uninstall upstream `MP-Manager` before installing this fork for the first time.
+
+### 🔐 Verification & Signing
+
+- **Signer DN:** `CN=Neuromaniac AI, O=Neuromaniac, C=US`
+- **Signing Certificate SHA-256:** `b98bcac70d05e9822a706c5235c61b3e19cf3898ca6504cd556d4bf3085ea103`
+- Every release ships with a matching **`SHA256SUMS`** file.
+
+Verify on Linux / Termux / macOS:
+```bash
+sha256sum -c SHA256SUMS
+apksigner verify --print-certs MP-Manager-MT-*.apk
+```
+
+---
+
+## 🛠 Build from Source
+
+```bash
+git clone https://github.com/MiroslavRadzivill/MP-Manager-MT.git
+cd MP-Manager-MT
+./gradlew assembleFullRelease -Pmp.ccache=true -x lint
+```
+
+GitHub Actions workflows included:
+- `.github/workflows/android.yml` — full release APK (`assembleFullRelease`, supports optional `RELEASE_KEYSTORE_*` secrets or falls back to temporary keystore).
+- `.github/workflows/android-debug.yml` — fast arm64 debug APK build.
+
+---
+
+## 📜 Credits & License
+
+- **License:** **GNU General Public License v3.0** ([`LICENSE`](LICENSE)).
+- **Upstream project:** [`AbdurazaaqMohammed/MP-Manager`](https://github.com/AbdurazaaqMohammed/MP-Manager) (GPL-3.0) — dual-pane manager, DEX/ARSC/AXML/SO/boot engines, and docs.
+- **MT-style vector file icons (Pass 7):** ported under **GPL-3.0** from `tech-subodh/SB-Manager`.
+- **Original bare icon renderer (Pass 6):** `ClassicFileIconDrawable.java`.
+
+---
+
+## 🇷🇺 Русский
+
+**MP-Manager-MT** — открытый **GPL-3.0 форк** [`AbdurazaaqMohammed/MP-Manager`](https://github.com/AbdurazaaqMohammed/MP-Manager) с плоским, строгим и компактным интерфейсом **в классическом стиле MT Manager (Material 2)** — при полном сохранении всех свежих движков оригинала (`main` @ `53a8421`, 31 декабря 2026).
+
+### Чем отличается от оригинала
+- **Палитра MT Classic:** синий `#1E88E5`, красный `#E53935`, тёмные поверхности `#151515`–`#303030`–`#424242` вместо фиолетового Material 3.
+- **Резкая плоская геометрия:** углы **`2dp` / `0dp`**, нулевая декоративная тень (`0dp`).
+- **Компактная сетка:** строки `48dp` / `44dp`, нижняя панель `48dp`, плотные отступы.
+- **Классические иконки без квадратных плиток:** векторные иконки в стиле MT (`mt_file_*` / `ic_file_*`) и `ClassicFileIconDrawable` для остальных типов.
+- **Плоское меню действий (`FileMenuDialog`):** без лишних карточек и навязчивой подсказки.
+- **Спокойный редактор Smali / DEX:** тёмный фон `#252525`, приглушённые цвета, **без направляющих отступов в Smali**, синяя подсветка совпадений `#1976D2`, чистый тулбар без дубля названия вкладки *(всплывающий попап с полным именем класса из PR #378 сохранён)*.
+
+### Все свежие движки оригинала (`53a8421`, PR #365–#378)
+- **`magiskboot v31.1`**, распаковка **`super.img`**, мост для **`afsr` / `extract.erofs` / `fsck.erofs` / `debugfs`**.
+- Фикс OOM на огромных **`resources.arsc`** (`OffsetReferenceList`).
+- Новый **`SO Editor`** и поиск в hex.
+- Извлечение **API-эндпоинтов** из APK (меню More и MCP).
+- Единый canvas-рендерер **side-by-side diff** для **DEX, ARSC и AXML**.
+- **Sora Editor `0.24.7`**, асинхронное копирование архивов и ускоренная работа с длинными строками/JSON.
+
+### Скачать и проверить
+- Последний подписанный релиз: **[Releases → Latest](https://github.com/MiroslavRadzivill/MP-Manager-MT/releases/latest)**
+- `applicationId` совпадает с оригиналом (`io.github.abdurazaaqmohammed.MPManager`), ключ форка другой — **перед первой установкой удалите оригинальный MP-Manager**.
+- Сертификат: `CN=Neuromaniac AI` (`b98bcac70d05e9822a706c5235c61b3e19cf3898ca6504cd556d4bf3085ea103`), в каждом релизе приложен `SHA256SUMS`.
+
+*(Свежие скриншоты именно интерфейса MT Classic будут добавлены после установки `v1.1.4-mt.1` — старые фиолетовые M3-скрины оригинала специально убраны, чтобы не вводить в заблуждение.)*
+
+---
+
+<div align="center">
+<sub>If MP-Manager-MT saves you time, consider starring ⭐ the repo and upstream <a href="https://github.com/AbdurazaaqMohammed/MP-Manager">MP-Manager</a>.</sub>
+</div>
