@@ -58,7 +58,15 @@ Rebased directly onto upstream `main` @ `53a8421` (Dec 31, 2026), including PRs 
 
 ## 📸 Screenshots
 
-> Fresh **MP-Manager-MT** screenshots (dual-pane file list, `FileMenuDialog`, DEX/Smali editor, ARSC/SO tools) will be added right after the first device capture of **`v1.1.4-mt.1`**. Upstream Material 3 screenshots are intentionally omitted here so the preview matches what you actually install.
+<div align="center">
+
+| APK Contents & Icons | DEX Editor Plus | Search Dialog | Smali Editor | XML Editor |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="./images/mt_shot_apk_icons.png" alt="MT Classic APK icons" width="140" /> | <img src="./images/mt_shot_dex_tree.png" alt="DEX Editor Plus class tree" width="180" /> | <img src="./images/mt_shot_dex_search.png" alt="Flat Material 2 Search dialog" width="180" /> | <img src="./images/mt_shot_smali_editor.png" alt="Calm Smali editor without indent guides" width="180" /> | <img src="./images/mt_shot_xml_editor.png" alt="AndroidManifest.xml syntax editor" width="180" /> |
+
+<sub>Captured on <code>MP-Manager-MT v1.1.4-mt.1</code> (cropped to remove status/nav bars &amp; personal folders).</sub>
+
+</div>
 
 ---
 
@@ -130,7 +138,7 @@ GitHub Actions workflows included:
 - `applicationId` совпадает с оригиналом (`io.github.abdurazaaqmohammed.MPManager`), ключ форка другой — **перед первой установкой удалите оригинальный MP-Manager**.
 - Сертификат: `CN=Neuromaniac AI` (`b98bcac70d05e9822a706c5235c61b3e19cf3898ca6504cd556d4bf3085ea103`), в каждом релизе приложен `SHA256SUMS`.
 
-*(Свежие скриншоты именно интерфейса MT Classic будут добавлены после установки `v1.1.4-mt.1` — старые фиолетовые M3-скрины оригинала специально убраны, чтобы не вводить в заблуждение.)*
+*(Живые скриншоты интерфейса MT Classic — см. галерею выше; личные папки, статус-бар и панель навигации аккуратно обрезаны.)*
 
 ---
 
