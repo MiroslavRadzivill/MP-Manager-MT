@@ -146,7 +146,8 @@ public class FileIconLoader {
     private static Drawable cachedUpFolderIcon, cachedFolderIcon, cachedApkIcon, cachedImageIcon, cachedVideoIcon, cachedRiveIcon,
             cachedDexIcon, cachedArscIcon,
             cachedMusicIcon, cachedArchiveIcon, cachedPdfIcon, cachedTextIcon, cachedFileIcon, cachedStickerIcon, cachedElfIcon, cachedImgIcon,
-            cachedDbIcon, cachedFontIcon, cachedBinaryIcon, cachedProtoIcon, cachedDocIcon, cachedSheetIcon, cachedSlideIcon, cachedScriptIcon, cachedBackupIcon, cachedCertIcon;
+            cachedDbIcon, cachedFontIcon, cachedBinaryIcon, cachedProtoIcon, cachedDocIcon, cachedSheetIcon, cachedSlideIcon, cachedScriptIcon, cachedBackupIcon, cachedCertIcon,
+            cachedHtmlIcon, cachedJarIcon, cachedSplitApkIcon, cachedSoIcon;
     private static final Map<FileIconSpec, Drawable> cachedCodeIcons = new IdentityHashMap<>();
     private static int cachedIconTheme = -1;
     private static int cachedIconEpoch = -1;
@@ -770,6 +771,10 @@ public class FileIconLoader {
         long[] fresh = statDirect(file);
         metaMemo.put(key, fresh);
         return fresh;
+    }
+
+    boolean isDirCached(File file) {
+        return file != null && metaOf(file)[0] == 1;
     }
 
     private static long[] statDirect(File file) {
@@ -1657,7 +1662,7 @@ boolean splitCandidate = IconCacheKeyRules.defaultInstance.isSplitArchiveName(na
         Drawable resolved;
         if (ApkIconHelper.isApkLikeExt(ext)) {
             if (isSplitApkExt(ext)) {
-                resolved = cachedArchiveIcon;
+                resolved = cachedSplitApkIcon != null ? cachedSplitApkIcon : cachedArchiveIcon;
             } else {
                 resolved = cachedApkIcon;
                 // Pack art for the APK type owns the row: no real APK icon load.
@@ -1681,7 +1686,7 @@ boolean splitCandidate = IconCacheKeyRules.defaultInstance.isSplitArchiveName(na
             resolved = cachedRiveIcon;
             if (loadContent) loadRiveThumbnailAsync(path, fileIconView);
         } else if (FileUtils.matchExt(ext, FileUtils.ARCHIVE_EXTS)) {
-            resolved = cachedArchiveIcon;
+            resolved = (".jar".equals(ext) && cachedJarIcon != null) ? cachedJarIcon : cachedArchiveIcon;
         } else if (".pdf".equals(ext)) {
             resolved = cachedPdfIcon;
         } else if (".dex".equals(ext)) {
@@ -1692,11 +1697,18 @@ boolean splitCandidate = IconCacheKeyRules.defaultInstance.isSplitArchiveName(na
             FileIconSpec codeSpec = FileIconSpec.codeSpecForExt(ext);
             Drawable codeDrawable = codeSpec != null ? cachedCodeIcons.get(codeSpec) : null;
             if (codeDrawable != null) {
-                resolved = codeDrawable;
+                if (codeSpec == FileIconSpec.XML && cachedHtmlIcon != null
+                        && (".html".equals(ext) || ".htm".equals(ext) || ".xhtml".equals(ext))) {
+                    resolved = cachedHtmlIcon;
+                } else {
+                    resolved = codeDrawable;
+                }
             } else if (FileIconSpec.isDatabaseExt(ext)) {
                 resolved = cachedDbIcon;
             } else if (FileIconSpec.isFontExt(ext)) {
                 resolved = cachedFontIcon;
+            } else if (".so".equals(ext) && cachedSoIcon != null) {
+                resolved = cachedSoIcon;
             } else if (FileIconSpec.isBinaryExt(ext)) {
                 resolved = cachedBinaryIcon;
             } else if (FileIconSpec.isProtoExt(ext)) {
@@ -2053,6 +2065,22 @@ boolean splitCandidate = IconCacheKeyRules.defaultInstance.isSplitArchiveName(na
         cachedBackupIcon = FileIconSpec.BACKUP.drawable(context);
         cachedCertIcon = FileIconSpec.CERTIFICATE.drawable(context);
         cachedFileIcon = FileIconSpec.forPath("", false, theme).drawable(context);
+        if (!"3d".equals(iconStyle) && !UiPrefsPort.ICON_STYLE_MODERN.equals(iconStyle)) {
+            cachedHtmlIcon = FileIconSpec.packBitmap(context, FileIconSpec.XML.iconKey()) == null
+                    ? FileIconSpec.mtVectorForExt(context, ".html") : null;
+            cachedJarIcon = FileIconSpec.packBitmap(context, FileIconSpec.ARCHIVE.iconKey()) == null
+                    ? FileIconSpec.mtVectorForExt(context, ".jar") : null;
+            cachedSplitApkIcon = FileIconSpec.packBitmap(context, FileIconSpec.ARCHIVE.iconKey()) == null
+                    ? FileIconSpec.mtVectorForExt(context, ".apks") : null;
+            cachedSoIcon = FileIconSpec.packBitmap(context, FileIconSpec.ELF.iconKey()) == null
+                    && FileIconSpec.packBitmap(context, FileIconSpec.BINARY.iconKey()) == null
+                    ? FileIconSpec.mtVectorForExt(context, ".so") : null;
+        } else {
+            cachedHtmlIcon = null;
+            cachedJarIcon = null;
+            cachedSplitApkIcon = null;
+            cachedSoIcon = null;
+        }
         // Content-loaded kinds the pack explicitly configures: their pack art
         // wins and resolveNonFolderIcon skips the content load. Pack changes
         // bump the theme epoch, so this stays current.

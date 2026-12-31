@@ -130,15 +130,17 @@ public class MainFilesArrayAdapter extends RecyclerView.Adapter<MainFilesArrayAd
     private final FileIconLoader iconLoader;
     private final ApkManifestEditor manifestEditor;
     private final ChecksumDialogs checksumDialogs;
-    private final ArchiveIntegrityDialog archiveIntegrityDialog;
+    private ArchiveIntegrityDialog archiveIntegrityDialog;
     final FilePropertiesDialog propertiesDialog;
     final FileOperationsHelper fileOps;
     public FileOperationsHelper getFileOperations() {
         return fileOps;
     }
     private final ApkToolsHandler apkTools;
-    private final CommandHelper commandHelper;
-    private final BatchImageTools batchImages;
+    private CommandHelper commandHelper;
+    private BatchImageTools batchImages;
+    private int cachedSelectedBgColor;
+    private int cachedSelectedBgEpoch = -1;
     private final FileOpener fileOpener;
     public FileOpener getFileOpener() {
         return fileOpener;
@@ -564,39 +566,9 @@ public class MainFilesArrayAdapter extends RecyclerView.Adapter<MainFilesArrayAd
         manifestEditor = new ApkManifestEditor(context, dialogUtil, uiHelper);
         listPrefs = io.github.abdurazaaqmohammed.app.ServiceLocator.get().listPrefs();
         checksumDialogs = new ChecksumDialogs(context, dialogUtil);
-        archiveIntegrityDialog = new ArchiveIntegrityDialog(context, dialogUtil);
         propertiesDialog = new FilePropertiesDialog(context, dialogUtil, checksumDialogs);
         fileOps = new FileOperationsHelper(context, dialogUtil, this);
         apkTools = new ApkToolsHandler(context, dialogUtil, uiHelper, pane1, manifestEditor);
-        commandHelper = new CommandHelper(context);
-        batchImages = new BatchImageTools(context, dialogUtil,
-                new BatchImageTools.Selection() {
-                    @Override
-                    public List<File> selectedImages() {
-                        List<File> out = new ArrayList<>();
-                        for (int p : selectedPositions) {
-                             Object o = MainFilesArrayAdapter.this.values[p];
-                            if (o instanceof File f) {
-                                if (f.isFile() && FileUtils.isImageFile(f.getName())) out.add(f);
-                            }
-                        }
-                        return out;
-                    }
-
-                    @Override
-                    public List<File> selectedJpegs() {
-                        List<File> out = new ArrayList<>();
-                        for (File f : selectedImages()) {
-                            if (BatchImageTools.isJpegPath(f.getName())) out.add(f);
-                        }
-                        return out;
-                    }
-                },
-                doneText -> {
-                    clearSelection();
-                    context.loadFolderInPane(context.paneFolder(pane1), pane1);
-                    feedback( doneText);
-                });
         fileOpener = new FileOpener(context, dialogUtil, pane1, apkTools, checksumDialogs, fileOps);
         entryDialogs = new EntryDialogs(context, dialogUtil, pane1, fileOps,
                 new EntryDialogs.State() {
@@ -651,9 +623,10 @@ public class MainFilesArrayAdapter extends RecyclerView.Adapter<MainFilesArrayAd
         }
     }
 
-    /** Local directory test, memoized per listing. Never shells out. */
+    /** Local directory test, memoized per listing and shared with FileIconLoader. Never shells out. */
     private boolean isDirCached(File f) {
         if (f == null) return false;
+        if (iconLoader != null) return iconLoader.isDirCached(f);
         String key;
         try {
             key = f.getAbsolutePath();
@@ -668,6 +641,54 @@ public class MainFilesArrayAdapter extends RecyclerView.Adapter<MainFilesArrayAd
         } catch (Exception ignored) {
         }
         return result;
+    }
+
+    private ArchiveIntegrityDialog archiveIntegrityDialog() {
+        if (archiveIntegrityDialog == null) {
+            archiveIntegrityDialog = new ArchiveIntegrityDialog(context, dialogUtil);
+        }
+        return archiveIntegrityDialog;
+    }
+
+    private CommandHelper commandHelper() {
+        if (commandHelper == null) {
+            commandHelper = new CommandHelper(context);
+        }
+        return commandHelper;
+    }
+
+    private BatchImageTools batchImages() {
+        if (batchImages == null) {
+            batchImages = new BatchImageTools(context, dialogUtil,
+                    new BatchImageTools.Selection() {
+                        @Override
+                        public List<File> selectedImages() {
+                            List<File> out = new ArrayList<>();
+                            for (int p : selectedPositions) {
+                                Object o = MainFilesArrayAdapter.this.values[p];
+                                if (o instanceof File f) {
+                                    if (f.isFile() && FileUtils.isImageFile(f.getName())) out.add(f);
+                                }
+                            }
+                            return out;
+                        }
+
+                        @Override
+                        public List<File> selectedJpegs() {
+                            List<File> out = new ArrayList<>();
+                            for (File f : selectedImages()) {
+                                if (BatchImageTools.isJpegPath(f.getName())) out.add(f);
+                            }
+                            return out;
+                        }
+                    },
+                    doneText -> {
+                        clearSelection();
+                        context.loadFolderInPane(context.paneFolder(pane1), pane1);
+                        feedback(doneText);
+                    });
+        }
+        return batchImages;
     }
 
     public void openWithForFile(File file, String fileName) {
@@ -839,7 +860,6 @@ public class MainFilesArrayAdapter extends RecyclerView.Adapter<MainFilesArrayAd
         ZipEntryInfo entry;
         String fileName;
 
-        holder.fileNameView.setText("");
         holder.fileDateView.setText("");
         holder.fileIconView.setImageDrawable(null);
         if (holder.appBadgeView != null) {
@@ -896,9 +916,16 @@ public class MainFilesArrayAdapter extends RecyclerView.Adapter<MainFilesArrayAd
         // tint that keeps the row's normal text readable in every theme,
         // unlike the previous Color.DKGRAY which swallowed dark text in the
         // light theme.
-        int background = selected ? MaterialColors.getColor(convertView,
-                com.google.android.material.R.attr.colorSecondaryContainer, Color.TRANSPARENT)
-                : Color.TRANSPARENT;
+        int background = Color.TRANSPARENT;
+        if (selected) {
+            int epoch = io.github.abdurazaaqmohammed.ui.common.theme.ThemeRegistry.currentEpoch();
+            if (cachedSelectedBgEpoch != epoch) {
+                cachedSelectedBgColor = MaterialColors.getColor(convertView,
+                        com.google.android.material.R.attr.colorSecondaryContainer, Color.TRANSPARENT);
+                cachedSelectedBgEpoch = epoch;
+            }
+            background = cachedSelectedBgColor;
+        }
         if (holder.appliedBackgroundColor != background) {
             convertView.setBackgroundColor(background);
             holder.appliedBackgroundColor = background;
@@ -1292,7 +1319,7 @@ final View.OnClickListener originalClickListener;
                 case FileMenuOrder.VERIFY_ARCHIVE:
                     if (file != null && !(file instanceof SafFile) && !(file instanceof ShizukuFile)
                             && file.isFile() && !isInZip) {
-                        archiveIntegrityDialog.show(file);
+                        archiveIntegrityDialog().show(file);
                     }
                     return;
                 case FileMenuOrder.CHECK:
@@ -1362,15 +1389,15 @@ final View.OnClickListener originalClickListener;
                     return;
                 }
                 case FileMenuOrder.BATCH_CROP: {
-                    batchImages.batchCrop();
+                    batchImages().batchCrop();
                     return;
                 }
                 case FileMenuOrder.BATCH_EXIF: {
-                    batchImages.batchExif();
+                    batchImages().batchExif();
                     return;
                 }
                 case FileMenuOrder.BATCH_STRIP_META: {
-                    batchImages.batchStrip();
+                    batchImages().batchStrip();
                     return;
                 }
                 case FileMenuOrder.CMD:
@@ -1386,7 +1413,7 @@ final View.OnClickListener originalClickListener;
                     } else if (file != null) {
                         cmdFilePaths.add(file.getAbsolutePath());
                     }
-                    commandHelper.showCommandHelperDialog(cmdFilePaths);
+                    commandHelper().showCommandHelperDialog(cmdFilePaths);
                     return;
                 case FileMenuOrder.EXTRACT:
                     if (isInZip || multi) return;

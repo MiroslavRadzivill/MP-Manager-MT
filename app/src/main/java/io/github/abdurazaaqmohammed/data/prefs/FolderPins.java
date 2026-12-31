@@ -16,6 +16,7 @@ import java.util.Set;
 /** Pane folder pins are independent of bookmark lists and survive app restarts. */
 public final class FolderPins {
     private static final String KEY = "pane_folder_pins";
+    private static volatile Set<String> cached;
     private FolderPins() {}
 
     public static String key(File file) {
@@ -30,18 +31,26 @@ public final class FolderPins {
     }
 
     public static Set<String> load(Context context) {
-        return new HashSet<>(PreferenceManager.getDefaultSharedPreferences(context)
-                .getStringSet(KEY, Collections.emptySet()));
+        Set<String> snap = cached;
+        if (snap != null) return snap;
+        Set<String> stored = PreferenceManager.getDefaultSharedPreferences(context)
+                .getStringSet(KEY, Collections.emptySet());
+        snap = (stored == null || stored.isEmpty())
+                ? Collections.emptySet()
+                : Collections.unmodifiableSet(new HashSet<>(stored));
+        cached = snap;
+        return snap;
     }
 
     public static boolean isPinned(Context context, File file) { return load(context).contains(key(file)); }
 
     public static void set(Context context, Iterable<? extends File> folders, boolean pinned) {
-        Set<String> paths = load(context);
+        Set<String> paths = new HashSet<>(load(context));
         for (File folder : folders) {
             if (folder == null || !folder.isDirectory() || "..".equals(folder.getName())) continue;
             if (pinned) paths.add(key(folder)); else paths.remove(key(folder));
         }
+        cached = paths.isEmpty() ? Collections.emptySet() : Collections.unmodifiableSet(new HashSet<>(paths));
         PreferenceManager.getDefaultSharedPreferences(context).edit().putStringSet(KEY, paths).apply();
     }
 

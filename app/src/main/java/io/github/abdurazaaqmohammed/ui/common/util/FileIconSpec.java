@@ -27,6 +27,7 @@ import org.apache.commons.io.FilenameUtils;
 import java.io.File;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 /**
  * Shared file-type artwork for pane rows and configurable bookmark shortcuts.
@@ -93,6 +94,10 @@ public record FileIconSpec(int glyph, int background, int foreground, int label)
         };
     }
 
+    private static final Set<String> SPLIT_APK_EXTS = Set.of(".apks", ".xapk", ".apkm", ".aspk");
+    private static final Set<String> DISK_EXTS = Set.of(
+            ".img", ".iso", ".vdi", ".vhd", ".vhdx", ".vmdk", ".qcow2", ".ext4", ".wad", ".payload");
+
     public static FileIconSpec forPath(String path, boolean directory) {
         return forPath(path, directory, 0);
     }
@@ -101,7 +106,7 @@ public record FileIconSpec(int glyph, int background, int foreground, int label)
         if (directory) return FOLDER;
         String extension = "." + FilenameUtils.getExtension(path).toLowerCase(Locale.ROOT);
         if (StoragePathChecks.isApkLikeExt(extension))
-            return List.of(".apks", ".xapk", ".apkm", ".aspk").contains(extension) ? ARCHIVE : APK;
+            return SPLIT_APK_EXTS.contains(extension) ? ARCHIVE : APK;
         if (FileUtils.matchExt(extension, FileUtils.IMAGE_EXTS)) return IMAGE;
         if (FileUtils.matchExt(extension, FileUtils.VIDEO_EXTS)) return VIDEO;
         if (".riv".equals(extension)) return RIVE;
@@ -123,7 +128,7 @@ public record FileIconSpec(int glyph, int background, int foreground, int label)
         if (isBackupExt(extension)) return BACKUP;
         if (isCertExt(extension)) return CERTIFICATE;
         if (FileUtils.matchExt(extension, FileUtils.TEXT_EXTS)) return TEXT;
-        if (List.of(".img", ".iso", ".vdi", ".vhd", ".vhdx", ".vmdk", ".qcow2", ".ext4", ".wad", ".payload").contains(extension)
+        if (DISK_EXTS.contains(extension)
                 || "payload.bin".equalsIgnoreCase(FilenameUtils.getName(path))) return DISK;
         if (FileUtils.isElf(path)) return ELF;
         return theme == R.style.Theme_MyApp_Light ? spec(FILE.glyph, 0xFF616161, R.string.file) : FILE;
@@ -369,7 +374,8 @@ public record FileIconSpec(int glyph, int background, int foreground, int label)
         return ClassicFileIconDrawable.folder(0xFF7D8590, 0xFF5D646E, true, density);
     }
 
-    private static @Nullable Drawable mtVectorForExt(Context context, @Nullable String extWithDot) {
+    /** Resolves and returns the flat MT Classic vector icon for extensions with dedicated artwork (.html, .jar, .apks/.xapk/.apkm, .so), or null. */
+    public static @Nullable Drawable mtVectorForExt(Context context, @Nullable String extWithDot) {
         if (extWithDot == null) return null;
         int res = switch (extWithDot) {
             case ".html", ".htm", ".xhtml" -> R.drawable.mt_file_html;

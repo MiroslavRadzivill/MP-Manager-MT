@@ -5,6 +5,7 @@ import io.github.abdurazaaqmohammed.domain.settings.main.UiPrefsPort;
 
 import android.content.Context;
 import android.text.TextUtils;
+import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -17,6 +18,7 @@ import androidx.annotation.Nullable;
 public final class FileRowStyle {
     private final Context context;
     private float nameSize;
+    private float nameSizePx;
     private int maxLines;
     private int iconPx;
     private int rowPaddingV;
@@ -32,6 +34,8 @@ public final class FileRowStyle {
         UiPrefsPort prefs = ServiceLocator.get().uiPrefs();
         int scale = prefs.scale();
         nameSize = prefs.nameSize(scale);
+        nameSizePx = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP,
+                nameSize, context.getResources().getDisplayMetrics());
         maxLines = prefs.maxLines();
         iconPx = prefs.iconDp(scale);
         rowPaddingV = prefs.rowPaddingVerticalPx(scale);
@@ -51,8 +55,7 @@ public final class FileRowStyle {
                 row.setMinimumHeight(rowMinHeight);
             }
         }
-        float px = nameSize * name.getResources().getDisplayMetrics().scaledDensity;
-        if (Math.abs(name.getTextSize() - px) > 0.5f) name.setTextSize(nameSize);
+        if (Math.abs(name.getTextSize() - nameSizePx) > 0.5f) name.setTextSize(nameSize);
         if (name.getMaxLines() != maxLines) name.setMaxLines(maxLines);
         if (name.getEllipsize() != TextUtils.TruncateAt.END) name.setEllipsize(TextUtils.TruncateAt.END);
         ViewGroup.LayoutParams params = icon.getLayoutParams();
