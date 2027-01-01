@@ -11,6 +11,8 @@
 ![Upstream](https://img.shields.io/badge/Upstream-MP--Manager%2053a8421-37474F?style=flat-square)
 ![Platform](https://img.shields.io/badge/Android-arm64--v8a%20%7C%20GPL--3.0-263238?style=flat-square)
 
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/MiroslavRadzivill/MP-Manager-MT"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="44" alt="Get it on Obtainium" /></a>
+
 **English** · [Русский](#-русский)
 
 <br/>
