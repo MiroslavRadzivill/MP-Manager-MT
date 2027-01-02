@@ -381,20 +381,22 @@ public final class LanguagePacks {
         LanguagePack pack = activePack;
         boolean installed = isInstalled(app, packName);
         boolean stale = installed && (pack == null || pack.appVersionCode() < BuildConfig.VERSION_CODE);
-        if (!installed || stale) {
+        long nowWall = System.currentTimeMillis();
+        boolean staleDue = stale && isRefreshDue(prefs(app).getLong(PREF_CHECKED_AT + packName, 0L), nowWall);
+        if (!installed || staleDue) {
             synchronized (LanguagePacks.class) {
                 long now = android.os.SystemClock.elapsedRealtime();
                 if (lastAutoAttemptMs != 0 && now - lastAutoAttemptMs < AUTO_RETRY_COOLDOWN_MS) return;
                 lastAutoAttemptMs = now;
             }
+            if (staleDue) prefs(app).edit().putLong(PREF_CHECKED_AT + packName, nowWall).apply();
             String tag = activeTag;
+            int genBefore = generation;
             downloadPack(app, tag, success -> {
                 if (success) {
-                    synchronized (LanguagePacks.class) {
-                        lastAutoAttemptMs = 0L;
-                    }
+                    synchronized (LanguagePacks.class) { lastAutoAttemptMs = 0L; }
                     sync(app);
-                    recreateForeground();
+                    if (generation != genBefore) recreateForeground();
                 }
             });
         } else {
@@ -502,8 +504,12 @@ public final class LanguagePacks {
             boolean success = false;
             try {
                 Fetched fetched = fetchPack(packName, null);
-                installPack(app, packName, fetched.data);
+                File target = packFile(app, packName);
+                boolean unchanged = target.isFile() && target.length() == fetched.data.length
+                        && Arrays.equals(readBytes(target), fetched.data);
+                if (!unchanged) installPack(app, packName, fetched.data);
                 rememberEtag(app, packName, fetched.etag);
+                prefs(app).edit().putLong(PREF_CHECKED_AT + packName, System.currentTimeMillis()).apply();
                 setCustomPack(app, packName, false);
                 sync(app);
                 success = true;
